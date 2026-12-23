@@ -1,0 +1,35 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "bash", "resource": "*", "effect": "ask" },
+    { "action": "bash", "resource": "git status *", "effect": "allow" },
+    { "action": "bash", "resource": "git push *", "effect": "deny" }
+  ],
+  // Endpoint and API key are read from the environment; set INF_URL and
+  // INF_KEY in your shell/profile before starting Kilo.
+  "providers": {
+    "my-endpoint": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "{env:INF_URL}",
+        "apiKey": "{env:INF_KEY}"
+      },
+      "models": {
+        "glm-5.3-flash": {
+          "modelID": "glm-5.3-flash",
+          "name": "glm-5.3-flash"
+        },
+        "qwen3.6-35b": {
+          "modelID": "qwen3.6-35b",
+          "name": "qwen3.6-35b"
+        },
+        "deepseek-v4-flash": {
+          "modelID": "deepseek-v4-flash",
+          "name": "deepseek-v4-flash"
+        }
+      }
+    }
+  }
+}

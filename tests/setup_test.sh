@@ -66,25 +66,40 @@ else
     fail "stow.toml ignore patterns not passed to stow"
 fi
 
-# --- Project kilo.jsonc has permissions + MCP, no provider/snapshots ---
+# --- Project kilo.jsonc has V2 permissions + MCP, no legacy keys ---
 echo "--- PROJECT KILO.JSONC ---"
 proj="$STOW_DIR/kilo.jsonc"
-if grep -q '"read": "allow"' "$proj" && grep -q '"git push\*": "deny"' "$proj" && \
-   grep -q '"mcp"' "$proj" && ! grep -q '"provider"' "$proj" && ! grep -q '"snapshots"' "$proj"; then
+if grep -Fq '"permissions": [' "$proj" && \
+   grep -Fq '"action": "bash", "resource": "git push *", "effect": "deny"' "$proj" && \
+   grep -Fq '"servers": {' "$proj" && ! grep -q '"provider"' "$proj" && \
+   ! grep -q '"snapshots"' "$proj" && ! grep -q '"permission":' "$proj"; then
     pass
 else
-    fail "project kilo.jsonc must define permissions/MCP and omit provider/snapshots"
+    fail "project kilo.jsonc must define V2 permissions/MCP and omit legacy keys"
 fi
 
-# --- Global kilo config has permissions, env refs, and all three models ---
-echo "--- GLOBAL KILO.JSONC ---"
-glob="$STOW_DIR/kilo/.config/kilo/kilo.jsonc"
-if grep -q '"{env:INF_URL}"' "$glob" && grep -q '"{env:INF_KEY}"' "$glob" && \
+# --- Global kilo2 config has V2 permissions, env refs, and all three models ---
+echo "--- GLOBAL KILO2.JSONC ---"
+glob="$STOW_DIR/kilo/.config/kilo2/kilo2.jsonc"
+if grep -Fq '"permissions": [' "$glob" && grep -Fq '"providers": {' "$glob" && \
+   grep -Fq '"{env:INF_URL}"' "$glob" && grep -Fq '"{env:INF_KEY}"' "$glob" && \
    grep -q '"glm-5.3-flash"' "$glob" && grep -q '"qwen3.6-35b"' "$glob" && \
-   grep -q '"deepseek-v4-flash"' "$glob" && grep -q '"git push\*": "deny"' "$glob"; then
+   grep -q '"deepseek-v4-flash"' "$glob" && \
+   grep -Fq '"action": "bash", "resource": "git push *", "effect": "deny"' "$glob"; then
     pass
 else
-    fail "global kilo.jsonc must have env refs, models, and permissions"
+    fail "global kilo2.jsonc must have V2 permissions, env refs, and models"
+fi
+
+# --- Release config name symlink + KILO_USE_RELEASE_CONFIG exported ---
+echo "--- KILO RELEASE CONFIG ---"
+if [ -L "$STOW_DIR/kilo/.config/kilo2/kilo.jsonc" ] && \
+   [ "$(readlink "$STOW_DIR/kilo/.config/kilo2/kilo.jsonc")" = "kilo2.jsonc" ] && \
+   grep -Fq 'export KILO_USE_RELEASE_CONFIG=1' "$STOW_DIR/bash/.bashrc" && \
+   grep -Fq 'export KILO_USE_RELEASE_CONFIG=1' "$STOW_DIR/bash/.profile"; then
+    pass
+else
+    fail "kilo.jsonc must link to kilo2.jsonc and KILO_USE_RELEASE_CONFIG=1 must be exported"
 fi
 
 echo

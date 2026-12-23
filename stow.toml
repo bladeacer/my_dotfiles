@@ -7,9 +7,9 @@
 #   ignore = "perl-regex"           optional --ignore pattern (path relative
 #                                   to the package directory)
 #
-# Note: ~/.config/kilo already contains Kilo-managed files (node_modules,
-# .gitignore, package.json, ...); the "kilo" package only links kilo.jsonc
-# so those files are left untouched.
+# Note: kilo2 reads ~/.config/kilo2/kilo2.jsonc (or kilo.jsonc when
+# KILO_USE_RELEASE_CONFIG=1). The "kilo" package links both names into
+# ~/.config/kilo2/ without touching Kilo-managed files in ~/.config/kilo/.
 
 [bash]
 [nvim]

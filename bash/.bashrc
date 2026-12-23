@@ -224,6 +224,8 @@ export PATH="$HOME/go/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.local/share/pnpm/bin:$PATH"
 export LLAMA_SERVER_URL="http://127.0.0.1:11434/v1"
+# Kilo v2 release config names: kilo.jsonc in ~/.config/kilo2 and .kilo/ in projects
+export KILO_USE_RELEASE_CONFIG=1
 # export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 # export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"
 

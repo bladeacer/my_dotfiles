@@ -14,7 +14,7 @@ help:
 	@echo "  shell          Start navishell"
 	@echo "  shader         Compile GLSL shaders in quickshell/.config/quickshell/shaders"
 	@echo "  test           Run all tests (bash + python)"
-	@echo "  test-bash      Run bash unit tests (telemetry + sddm greeter config)"
+	@echo "  test-bash      Run bash unit tests (telemetry, sddm, setup, kilo2 e2e)"
 	@echo "  test-py        Run save-offset unit tests (pytest)"
 	@echo "  bridge-release Build lookas-bridge in release mode"
 	@echo "  setup          Run full setup script"
@@ -48,6 +48,9 @@ test-bash:
 	@echo ""
 	@echo "Running setup script tests"
 	@bash tests/setup_test.sh
+	@echo ""
+	@echo "Running kilo2 E2E tests"
+	@bash tests/kilo2_e2e_test.sh
 
 test-py:
 	@echo "Running unit tests"

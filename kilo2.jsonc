@@ -1,0 +1,24 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "bash", "resource": "*", "effect": "ask" },
+    { "action": "bash", "resource": "git status *", "effect": "allow" },
+    { "action": "bash", "resource": "git push *", "effect": "deny" }
+  ],
+  "mcp": {
+    "servers": {
+      "filesystem": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "/home/data/Desktop/projects/quickshell-docs",
+          "/home/data/Desktop/projects/quickshell"
+        ]
+      }
+    }
+  }
+}
