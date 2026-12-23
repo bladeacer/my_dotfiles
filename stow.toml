@@ -1,0 +1,37 @@
+# stow.toml — packages deployed by `setup.sh --stow`
+#
+# Each [<package>] table is a GNU stow package directory in this repo.
+# Keys:
+#   target = "HOME" | "/abs/path"   default: "HOME"
+#   sudo   = true                   run stow and target cleanup with sudo
+#   ignore = "perl-regex"           optional --ignore pattern (path relative
+#                                   to the package directory)
+#
+# Note: ~/.config/kilo already contains Kilo-managed files (node_modules,
+# .gitignore, package.json, ...); the "kilo" package only links kilo.jsonc
+# so those files are left untouched.
+
+[bash]
+[nvim]
+[tmux]
+[vim]
+[fontconfig]
+[fcitx5]
+[zathura]
+[kde]
+[autostart]
+[plasma_shutdown_fix]
+[xprofile]
+[kilo]
+
+[colors_kde]
+# colors_kde/kde is a git submodule of upstream colour schemes, installed
+# separately into ~/.local/share/color-schemes/.
+ignore = '^kde(/.*)?$'
+
+[quickshell]
+ignore = '^\.pytest_cache(/.*)?$'
+
+[sddm]
+target = "/etc"
+sudo = true

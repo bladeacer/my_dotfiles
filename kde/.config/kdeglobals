@@ -95,8 +95,8 @@ ForegroundVisited=122,184,254
 [General]
 ColorScheme=flexcyon dark
 ColorSchemeHash=2c3f86428c11011a7c64ee1e7f47c274d498ff10
-TerminalApplication=alacritty
-TerminalService=Alacritty.desktop
+TerminalApplication=ghostty --gtk-single-instance=true
+TerminalService=com.mitchellh.ghostty.desktop
 UseSystemBell=true
 XftHintStyle=hintslight
 XftSubPixel=none

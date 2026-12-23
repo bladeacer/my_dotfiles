@@ -130,6 +130,7 @@ alias gaa='git add -A'
 alias glg='git log --oneline --decorate --all --graph'
 alias gco='git count-objects --human-readable'
 alias aic='ascii-image-converter'
+alias gcd1='git clone --depth=1'
 
 export STARSHIP_CONFIG=~/my_dotfiles/.config/starship/starship.toml
 export PDF_FMT_CONFIG_PATH=~/my_dotfiles/pdf-fmt/pdf-fmt.yaml
@@ -222,6 +223,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.local/share/pnpm/bin:$PATH"
+export LLAMA_SERVER_URL="http://127.0.0.1:11434/v1"
 # export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 # export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"
 
@@ -296,6 +298,28 @@ pacQii() {
 #     pkill -f "ollama serve" 2>/dev/null || pkill -9 ollama 2>/dev/null
 #     echo "Ollama stopped."
 # }
+
+alias spark-stop='pkill -f "llama-server" 2>/dev/null || true; echo "Spark server stopped."'
+
+spark() {
+    local port=11434
+    if curl -sf "http://127.0.0.1:$port/v1/models" >/dev/null 2>&1; then
+        echo "Spark X2.6 4B server already active on http://127.0.0.1:$port"
+        return 0
+    fi
+    nohup llama-server \
+        -m ~/models/Spark-X2.6-4B-Q4_K_M.gguf \
+        --alias spark-x2.6-4b \
+        -ngl 99 \
+        -c 4096 \
+        --port "$port" \
+        --temp 0.7 \
+        --repeat-penalty 1.15 \
+        --top-p 0.9 \
+        --jinja \
+        > ~/spark.log 2>&1 &
+    echo "Spark X2.6 4B server starting on http://127.0.0.1:$port (logs: ~/spark.log)"
+}
 
 export ANDROID_HOME="/opt/android-sdk"
 export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin"

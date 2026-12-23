@@ -125,13 +125,19 @@ details on the original colours scheme.
 git clone https://github.com/bladeacer/my_dotfiles.git ~/my_dotfiles
 cd ~/my_dotfiles
 chmod +x setup.sh
-./setup.sh # or make setup
+./setup.sh --all   # or make setup
 ```
 
-The setup script will:
-1. Install required packages (stow, neovim, quickshell, playerctl, etc.)
-2. Stow all dotfiles to their proper locations
-3. Set up navishell autostart
+`./setup.sh` with no arguments prints help. Flags can be combined:
+
+| Flag | Action |
+| --- | --- |
+| `--packages` | Install official Arch packages via `pacman` |
+| `--aur` | Install AUR packages (`quickshell`, `kdotool`) via `paru`/`yay` |
+| `--yay` | Same as `--aur`, but forces `yay` |
+| `--stow` | Stow packages and targets from [`stow.toml`](./stow.toml) |
+| `--all` | Run `--packages --aur --stow` |
+| `--config FILE` | Use a different stow config (default: `stow.toml`) |
 
 ### Building lookas-bridge
 

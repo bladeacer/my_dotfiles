@@ -45,6 +45,9 @@ test-bash:
 	@echo ""
 	@echo "Running SDDM greeter config tests"
 	@bash tests/sddm_config_test.sh
+	@echo ""
+	@echo "Running setup script tests"
+	@bash tests/setup_test.sh
 
 test-py:
 	@echo "Running unit tests"
@@ -53,4 +56,4 @@ test-py:
 setup:
 	@echo "Running setup"
 	@chmod +x setup.sh
-	@./setup.sh
+	@./setup.sh --all
