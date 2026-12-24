@@ -312,5 +312,5 @@ shownItems=org.kde.plasma.volume,org.kde.plasma.bluetooth,org.kde.plasma.brightn
 AppletOrder=62;4;59;63;65;64;48;61;67;53;68;8;66
 
 [ScreenMapping]
-itemsOnDisabledScreens=0,a0912522-973a-4afd-8f93-833df34bb6a7,3,desktop:/courses,desktop:/projects,desktop:/my_obsidian_vault
-screenMapping=desktop:/projects,0,434b67fb-3d9e-4dfc-ad0a-7fc2087e223e,desktop:/courses,0,434b67fb-3d9e-4dfc-ad0a-7fc2087e223e,desktop:/my_obsidian_vault,0,434b67fb-3d9e-4dfc-ad0a-7fc2087e223e
+itemsOnDisabledScreens=0,a0912522-973a-4afd-8f93-833df34bb6a7,3,desktop:/courses,desktop:/my_obsidian_vault,desktop:/projects
+screenMapping=desktop:/courses,0,434b67fb-3d9e-4dfc-ad0a-7fc2087e223e,desktop:/projects,0,434b67fb-3d9e-4dfc-ad0a-7fc2087e223e,desktop:/my_obsidian_vault,0,434b67fb-3d9e-4dfc-ad0a-7fc2087e223e
