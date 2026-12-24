@@ -249,18 +249,20 @@ ShellRoot {
             togglePopup(btLoader)
     }
 
-    Variants {
-        model: Quickshell.screens
+    Scope {
+        Variants {
+            model: Quickshell.screens
 
-        PanelWindow {
-            property var modelData
-            screen: modelData
-            WlrLayershell.layer: WlrLayer.Background
-            WlrLayershell.focusable: WlrKeyboardFocus.None
-            anchors { top: true; left: true; right: true; bottom: true }
-            color: "transparent"
+            PanelWindow {
+                property var modelData
+                screen: modelData
+                WlrLayershell.layer: WlrLayer.Background
+                WlrLayershell.focusable: WlrKeyboardFocus.None
+                anchors { top: true; left: true; right: true; bottom: true }
+                color: "transparent"
 
-            Components.SpectrumVisualizer { anchors.fill: parent; opacity: 0.8; screenName: modelData.name }
+                Components.SpectrumVisualizer { anchors.fill: parent; opacity: 0.8; screenName: modelData.name }
+            }
         }
     }
 
@@ -305,51 +307,15 @@ ShellRoot {
                 Keys.onPressed: function(event) { if (event.key === Qt.Key_Escape) { launchContainer.startClose(function() { launcherLoader.active = false }); event.accepted = true } }
                 Components.AppLauncher { anchors.fill: parent; onCloseRequested: launchContainer.startClose(function() { launcherLoader.active = false }) }
 
-                ShaderEffect {
-                    visible: launchContainer.playingTransition
+                property real transitionProgress: popupTransition.transitionProgress
+                property bool playingTransition: popupTransition.playingTransition
+                function startClose(callback) { popupTransition.startClose(callback) }
+
+                Components.PopupTransition {
+                    id: popupTransition
                     anchors.fill: parent
-                    property real progress: launchContainer.transitionProgress
-                    property color transBgColor: Theme.widgetBg
-                    fragmentShader: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_dissolve.frag.qsb"
-                }
-
-                property real transitionProgress: 1
-                property bool playingTransition: false
-                property var closeCallback: null
-                property var startClose: function(callback) {
-                    if (launchOpenAnim.running) launchOpenAnim.stop()
-                    closeCallback = callback
-                    playingTransition = true
-                    transitionProgress = 1
-                    launchCloseAnim.start()
-                }
-
-                NumberAnimation on transitionProgress {
-                    id: launchOpenAnim
-                    from: 0; to: 1; duration: 400
-                    easing.type: Easing.OutCubic
-                    onFinished: {
-                        launchContainer.playingTransition = false
-                        launchContainer.transitionProgress = 1
-                    }
-                }
-                NumberAnimation on transitionProgress {
-                    id: launchCloseAnim
-                    from: 1; to: 0; duration: 300
-                    easing.type: Easing.InCubic
-                    onFinished: {
-                        if (launchContainer.closeCallback) {
-                            var cb = launchContainer.closeCallback
-                            launchContainer.closeCallback = null
-                            cb()
-                        }
-                    }
-                }
-
-                Component.onCompleted: {
-                    launchContainer.playingTransition = true
-                    launchContainer.transitionProgress = 0
-                    launchOpenAnim.start()
+                    openDuration: 400; closeDuration: 300
+                    shaderPath: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_dissolve.frag.qsb"
                 }
             }
         }
@@ -388,51 +354,15 @@ ShellRoot {
                     fragmentShader: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/cyber_classic.frag.qsb"
                 }
 
-                ShaderEffect {
-                    visible: sysContainer.playingTransition
+                property real transitionProgress: popupTransition.transitionProgress
+                property bool playingTransition: popupTransition.playingTransition
+                function startClose(callback) { popupTransition.startClose(callback) }
+
+                Components.PopupTransition {
+                    id: popupTransition
                     anchors.fill: parent
-                    property real progress: sysContainer.transitionProgress
-                    property color transBgColor: Theme.widgetBg
-                    fragmentShader: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_crtwipe.frag.qsb"
-                }
-
-                property real transitionProgress: 1
-                property bool playingTransition: false
-                property var closeCallback: null
-                property var startClose: function(callback) {
-                    if (sysOpenAnim.running) sysOpenAnim.stop()
-                    closeCallback = callback
-                    playingTransition = true
-                    transitionProgress = 1
-                    sysCloseAnim.start()
-                }
-
-                NumberAnimation on transitionProgress {
-                    id: sysOpenAnim
-                    from: 0; to: 1; duration: 350
-                    easing.type: Easing.OutCubic
-                    onFinished: {
-                        sysContainer.playingTransition = false
-                        sysContainer.transitionProgress = 1
-                    }
-                }
-                NumberAnimation on transitionProgress {
-                    id: sysCloseAnim
-                    from: 1; to: 0; duration: 250
-                    easing.type: Easing.InCubic
-                    onFinished: {
-                        if (sysContainer.closeCallback) {
-                            var cb = sysContainer.closeCallback
-                            sysContainer.closeCallback = null
-                            cb()
-                        }
-                    }
-                }
-
-                Component.onCompleted: {
-                    sysContainer.playingTransition = true
-                    sysContainer.transitionProgress = 0
-                    sysOpenAnim.start()
+                    openDuration: 350; closeDuration: 250
+                    shaderPath: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_crtwipe.frag.qsb"
                 }
             }
         }
@@ -474,51 +404,15 @@ ShellRoot {
                     }
                 }
 
-                ShaderEffect {
-                    visible: mediaHUDContainer.playingTransition
+                property real transitionProgress: popupTransition.transitionProgress
+                property bool playingTransition: popupTransition.playingTransition
+                function startClose(callback) { popupTransition.startClose(callback) }
+
+                Components.PopupTransition {
+                    id: popupTransition
                     anchors.fill: parent
-                    property real progress: mediaHUDContainer.transitionProgress
-                    property color transBgColor: Theme.widgetBg
-                    fragmentShader: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_fade.frag.qsb"
-                }
-
-                property real transitionProgress: 1
-                property bool playingTransition: false
-                property var closeCallback: null
-                property var startClose: function(callback) {
-                    if (mediaOpenAnim.running) mediaOpenAnim.stop()
-                    closeCallback = callback
-                    playingTransition = true
-                    transitionProgress = 1
-                    mediaCloseAnim.start()
-                }
-
-                NumberAnimation on transitionProgress {
-                    id: mediaOpenAnim
-                    from: 0; to: 1; duration: 500
-                    easing.type: Easing.OutCubic
-                    onFinished: {
-                        mediaHUDContainer.playingTransition = false
-                        mediaHUDContainer.transitionProgress = 1
-                    }
-                }
-                NumberAnimation on transitionProgress {
-                    id: mediaCloseAnim
-                    from: 1; to: 0; duration: 350
-                    easing.type: Easing.InCubic
-                    onFinished: {
-                        if (mediaHUDContainer.closeCallback) {
-                            var cb = mediaHUDContainer.closeCallback
-                            mediaHUDContainer.closeCallback = null
-                            cb()
-                        }
-                    }
-                }
-
-                Component.onCompleted: {
-                    mediaHUDContainer.playingTransition = true
-                    mediaHUDContainer.transitionProgress = 0
-                    mediaOpenAnim.start()
+                    openDuration: 500; closeDuration: 350
+                    shaderPath: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_fade.frag.qsb"
                 }
             }
         }
@@ -562,55 +456,17 @@ ShellRoot {
                     }
                 }
 
-                ShaderEffect {
-                    visible: wifiContainer.playingTransition
+                property real transitionProgress: popupTransition.transitionProgress
+                property real transitionDirection: popupTransition.transitionDirection
+                property bool playingTransition: popupTransition.playingTransition
+                function startClose(callback) { popupTransition.startClose(callback) }
+
+                Components.PopupTransition {
+                    id: popupTransition
                     anchors.fill: parent
-                    property real direction: wifiContainer.transitionDirection
-                    property real progress: wifiContainer.transitionProgress
-                    property color transBgColor: Theme.widgetBg
-                    fragmentShader: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_signallock.frag.qsb"
-                }
-
-                property real transitionProgress: 1
-                property real transitionDirection: 1.0
-                property bool playingTransition: false
-                property var closeCallback: null
-                property var startClose: function(callback) {
-                    if (wifiOpenAnim.running) wifiOpenAnim.stop()
-                    transitionDirection = 0.0
-                    closeCallback = callback
-                    playingTransition = true
-                    transitionProgress = 1
-                    wifiCloseAnim.start()
-                }
-
-                NumberAnimation on transitionProgress {
-                    id: wifiOpenAnim
-                    from: 0; to: 1; duration: 350
-                    easing.type: Easing.OutCubic
-                    onFinished: {
-                        wifiContainer.playingTransition = false
-                        wifiContainer.transitionProgress = 1
-                    }
-                }
-                NumberAnimation on transitionProgress {
-                    id: wifiCloseAnim
-                    from: 1; to: 0; duration: 250
-                    easing.type: Easing.InCubic
-                    onFinished: {
-                        if (wifiContainer.closeCallback) {
-                            var cb = wifiContainer.closeCallback
-                            wifiContainer.closeCallback = null
-                            cb()
-                        }
-                    }
-                }
-
-                Component.onCompleted: {
-                    wifiContainer.playingTransition = true
-                    wifiContainer.transitionDirection = 1.0
-                    wifiContainer.transitionProgress = 0
-                    wifiOpenAnim.start()
+                    openDuration: 350; closeDuration: 250
+                    closeDirection: 0.0
+                    shaderPath: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_signallock.frag.qsb"
                 }
             }
         }
@@ -649,51 +505,15 @@ ShellRoot {
                     fragmentShader: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/iceberg_chill.frag.qsb"
                 }
 
-                ShaderEffect {
-                    visible: btContainer.playingTransition
+                property real transitionProgress: popupTransition.transitionProgress
+                property bool playingTransition: popupTransition.playingTransition
+                function startClose(callback) { popupTransition.startClose(callback) }
+
+                Components.PopupTransition {
+                    id: popupTransition
                     anchors.fill: parent
-                    property real progress: btContainer.transitionProgress
-                    property color transBgColor: Theme.widgetBg
-                    fragmentShader: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_crtwipe.frag.qsb"
-                }
-
-                property real transitionProgress: 1
-                property bool playingTransition: false
-                property var closeCallback: null
-                property var startClose: function(callback) {
-                    if (btOpenAnim.running) btOpenAnim.stop()
-                    closeCallback = callback
-                    playingTransition = true
-                    transitionProgress = 1
-                    btCloseAnim.start()
-                }
-
-                NumberAnimation on transitionProgress {
-                    id: btOpenAnim
-                    from: 0; to: 1; duration: 400
-                    easing.type: Easing.OutCubic
-                    onFinished: {
-                        btContainer.playingTransition = false
-                        btContainer.transitionProgress = 1
-                    }
-                }
-                NumberAnimation on transitionProgress {
-                    id: btCloseAnim
-                    from: 1; to: 0; duration: 300
-                    easing.type: Easing.InCubic
-                    onFinished: {
-                        if (btContainer.closeCallback) {
-                            var cb = btContainer.closeCallback
-                            btContainer.closeCallback = null
-                            cb()
-                        }
-                    }
-                }
-
-                Component.onCompleted: {
-                    btContainer.playingTransition = true
-                    btContainer.transitionProgress = 0
-                    btOpenAnim.start()
+                    openDuration: 400; closeDuration: 300
+                    shaderPath: "file:///home/data/my_dotfiles/quickshell/.config/quickshell/shaders/transition_crtwipe.frag.qsb"
                 }
             }
         }

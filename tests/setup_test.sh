@@ -66,9 +66,9 @@ else
     fail "stow.toml ignore patterns not passed to stow"
 fi
 
-# --- Project kilo.jsonc has V2 permissions + MCP, no legacy keys ---
-echo "--- PROJECT KILO.JSONC ---"
-proj="$STOW_DIR/kilo.jsonc"
+# --- Project kilo2.jsonc has V2 permissions + MCP, no legacy keys ---
+echo "--- PROJECT KILO2.JSONC ---"
+proj="$STOW_DIR/kilo2.jsonc"
 if grep -Fq '"permissions": [' "$proj" && \
    grep -Fq '"action": "bash", "resource": "git push *", "effect": "deny"' "$proj" && \
    grep -Fq '"servers": {' "$proj" && ! grep -q '"provider"' "$proj" && \

@@ -62,19 +62,19 @@ Check: make test
 
 #### Change: Add radius and elevation tokens
 
-- [ ] Add `radius` (6-8), `radiusLg`, and elevation shadow color, blur, and
+- [x] Add `radius` (6-8), `radiusLg`, and elevation shadow color, blur, and
       offset tokens.
 
 #### Change: Add surface roles
 
-- [ ] Add `surface`, `surfaceVariant`, `surfaceContainer`,
+- [x] Add `surface`, `surfaceVariant`, `surfaceContainer`,
       `surfaceContainerHigh`, `onSurface`, and `onSurfaceVariant`, derived
       from the existing Iceberg palette.
-- [ ] Add `elevationLevel1`..`elevationLevel4` objects (`blurPx`, `offsetY`,
+- [x] Add `elevationLevel1`..`elevationLevel4` objects (`blurPx`, `offsetY`,
       `alpha`), modeled on the DankMaterialShell `Theme.qml` tokens.
-- [ ] Keep all existing properties and signals unchanged so widgets do not
+- [x] Keep all existing properties and signals unchanged so widgets do not
       break.
-- [ ] Make `applyKdeColors` recompute the derived surfaces on re-application.
+- [x] Make `applyKdeColors` recompute the derived surfaces on re-application.
 
 ### feat(shell): Extract shared popup transition helper
 
@@ -84,17 +84,17 @@ Files:
 
 Check: make test
 
-- [ ] Create a reusable component exposing `startClose(callback)`, an
+- [x] Create a reusable component exposing `startClose(callback)`, an
       open/close `NumberAnimation` pair, a transition `ShaderEffect`
       (dissolve default, optional per-popup shader), and
       `playingTransition`/`transitionProgress` properties.
-- [ ] Parameterize duration open/close, easing, shader path, and bg color.
-- [ ] Delete the duplicated ~150-line transition block from each of the 5
+- [x] Parameterize duration open/close, easing, shader path, and bg color.
+- [x] Delete the duplicated ~150-line transition block from each of the 5
       loader `Component`s in `shell.qml` and use the shared helper.
-- [ ] Preserve each popup's shader choice (dissolve/crtwipe/signallock/fade)
+- [x] Preserve each popup's shader choice (dissolve/crtwipe/signallock/fade)
       and the `Component.onCompleted` open anim so popups animate in on
       first show.
-- [ ] Leave the `SplitParser` `onRead` telemetry handler untouched except for
+- [x] Leave the `SplitParser` `onRead` telemetry handler untouched except for
       the loader boilerplate removal.
 
 ### feat(shell): Adopt per-screen Scope/Variants pattern
@@ -104,7 +104,7 @@ Files:
 
 Check: make test
 
-- [ ] Convert the `Variants { model: Quickshell.screens ...
+- [x] Convert the `Variants { model: Quickshell.screens ...
       SpectrumVisualizer }` block to the `Scope { Variants { ... } }`
       per-screen pattern from the docs, keeping SpectrumVisualizer per
       screen. No behavior change.

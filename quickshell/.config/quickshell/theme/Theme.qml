@@ -33,6 +33,33 @@ QtObject {
     readonly property int textLg: 11
     readonly property int animDur: 140
 
+    // Animation duration tokens (no magic numbers per widget).
+    readonly property int openDur: 350
+    readonly property int closeDur: 250
+
+    // Corner radius and elevation shadow tokens.
+    readonly property int radius: 6
+    readonly property int radiusLg: 10
+    readonly property color elevationShadowColor: Qt.rgba(0, 0, 0, 1.0)
+    readonly property int elevationBlur: 20
+    readonly property int elevationOffsetY: 4
+
+    // Surface roles, derived from the Iceberg Dark palette. Recomputed by
+    // applyKdeColors when KDE theme colors change.
+    property color surface:                bgNormal
+    property color surfaceVariant:         bgAlt
+    property color surfaceContainer:       bgHeader
+    property color surfaceContainerHigh:   selectionBg
+    property color onSurface:              fgNormal
+    property color onSurfaceVariant:       fgMuted
+
+    // Elevation levels: blurPx / offsetY / alpha, modeled on
+    // DankMaterialShell's Theme tokens.
+    readonly property var elevationLevel1: ({ blurPx: 8,  offsetY: 2, alpha: 0.20 })
+    readonly property var elevationLevel2: ({ blurPx: 14, offsetY: 4, alpha: 0.28 })
+    readonly property var elevationLevel3: ({ blurPx: 22, offsetY: 7, alpha: 0.36 })
+    readonly property var elevationLevel4: ({ blurPx: 32, offsetY: 10, alpha: 0.44 })
+
     function applyKdeColors(jsonString) {
         function parseColor(v) {
             if (!v) return null
@@ -80,6 +107,13 @@ QtObject {
         accentBlueGhost = Qt.rgba(accentBlue.r, accentBlue.g, accentBlue.b, 0.08)
         fgGhost         = Qt.rgba(1, 1, 1, 0.05)
 
+        // Recompute derived surface roles on re-application.
+        surface              = bgNormal
+        surfaceVariant       = bgAlt
+        surfaceContainer     = bgHeader
+        surfaceContainerHigh = selectionBg
+        onSurface            = fgNormal
+        onSurfaceVariant     = fgMuted
     }
 
     function blockMeter(val) {

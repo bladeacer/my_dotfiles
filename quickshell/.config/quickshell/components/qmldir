@@ -6,3 +6,4 @@ StatusBar 1.0 StatusBar.qml
 SystemControlCenter 1.0 SystemControlCenter.qml
 TaskTracker 1.0 TaskTracker.qml
 WifiWidget 1.0 WifiWidget.qml
+PopupTransition 1.0 PopupTransition.qml
